@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pemberton: a calm blood pressure log for iPhone</title>
+  <meta name="description" content="A calm blood pressure log, kept by an old tortoise who has seen it all. Your monitor's readings, your averages and a clear PDF for your doctor, on iPhone.">
+  <meta name="theme-color" content="#FAF6EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11170F" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://pemberton.pikoulas.com/">
+  <meta property="og:title" content="Pemberton">
+  <meta property="og:description" content="A calm blood pressure log, kept by an old tortoise who has seen it all.">
+  <meta property="og:image" content="https://pemberton.pikoulas.com/media/icon.jpg">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no" aria-current="page"><img src="/media/favicon.png" alt="" width="32" height="32">Pemberton</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <h1>A calm blood pressure log, kept by an old tortoise who has seen it all.</h1>
+        <p class="lede">Pemberton keeps the readings your blood pressure monitor takes: typed in with one hand or brought in from Apple Health, each placed in the table of the guideline you live under, with your morning and evening averages and a clear PDF for your doctor.</p>
+        <div class="get">
+          <p class="store soon">Coming soon to the App Store</p>
+          <p class="note">For iPhone. Every reading is free, for good.</p>
+        </div>
+      </div>
+
+      <figure class="book">
+        <img class="tortoise" src="/media/pemberton-notebook.webp" alt="Pemberton, an old tortoise in round glasses and a bow tie, writing in his booklet" width="480" height="461">
+        <div class="page" aria-label="A week in the booklet: mornings 128/82, 126/81 and 127/80, evenings 124/79, 123/78 and 125/80; the mornings average 127/81 and the evenings 124/79" role="img">
+          <p class="head"><span>This week</span><span>Morning</span><span>Evening</span></p>
+          <p class="row"><span>Mon</span><span>128/82</span><span>124/79</span></p>
+          <p class="row"><span>Tue</span><span>126/81</span><span>123/78</span></p>
+          <p class="row"><span>Wed</span><span>127/80</span><span>125/80</span></p>
+          <p class="sum"><span>Average</span><span>127/81</span><span>124/79</span></p>
+        </div>
+      </figure>
+    </section>
+    <script>
+      // Pemberton writes the week in once half the page is on screen: on a phone it starts below the fold.
+      (() => {
+        const hero = document.querySelector('.hero');
+        hero.classList.add('waiting');
+        new IntersectionObserver((seen, watch) => {
+          if (!seen[0].isIntersecting) return;
+          watch.disconnect();
+          hero.classList.remove('waiting');
+        }, { threshold: 0.5 }).observe(hero.querySelector('.page'));
+      })();
+    </script>
+
+    <section class="trip" aria-labelledby="trip">
+      <h2 id="trip">From the cuff to the doctor</h2>
+      <ol class="screens">
+        <li>
+          <img src="/media/shot-01.webp" alt="Today: the last sitting, 130/78 with a pulse of 63, this week’s morning and evening averages and today’s medicines" width="600" height="1304" loading="lazy">
+          <h3>Type it in, or let it come</h3>
+          <p>A big keypad for the numbers, or straight from Apple Health when your monitor's app saves there.</p>
+        </li>
+        <li>
+          <img src="/media/shot-02.webp" alt="History over 30 days: a chart of the readings, the morning average 131/81 and the evening 127/78, the highest and the lowest" width="600" height="1304" loading="lazy">
+          <h3>Mornings and evenings</h3>
+          <p>Your averages and charts over weeks, months and years, as guidelines ask for them.</p>
+        </li>
+        <li>
+          <img src="/media/shot-03.webp" alt="The report for the doctor: the averages, the readings in the guideline’s table, a chart, the seven-day home check, the medicines and every reading" width="600" height="1304" loading="lazy">
+          <h3>A clear PDF</h3>
+          <p>Averages, the guideline's table, the home check, your medicines and every reading.</p>
+        </li>
+        <li>
+          <img src="/media/shot-05.webp" alt="Medicines: today’s doses, one marked taken, and 6 left in a pack" width="600" height="1304" loading="lazy">
+          <h3>A nudge for each dose</h3>
+          <p>Reminders at your times, Taken right from the notification, and what's left in the pack.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="price" aria-labelledby="price">
+      <h2 id="price">Free, and Pro</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Free, always</h3>
+          <p>Your readings are never behind a paywall.</p>
+          <ul>
+            <li>Unlimited readings, typed in or from Apple Health</li>
+            <li>Each reading in your guideline's table: ESC 2024, NICE, ACC/AHA or JSH 2019</li>
+            <li>This week's averages and a 30-day chart</li>
+            <li>CSV in and out, and a morning reminder</li>
+            <li>A Face ID lock</li>
+          </ul>
+        </div>
+        <div class="offer pro">
+          <h3>Pemberton Pro</h3>
+          <p><span class="amount">$4.99</span> a month, <span class="amount">$29.99</span> a year with a 7-day free trial, or <span class="amount">$49.99</span> once. The App Store shows the price in your currency before you buy.</p>
+          <ul>
+            <li><b>A PDF for your doctor,</b> clear and complete.</li>
+            <li><b>The seven-day home check</b> many doctors ask for, step by step.</li>
+            <li><b>All of your history,</b> with charts and averages over months and years.</li>
+            <li><b>Medicines</b> with reminders, doses taken and refills.</li>
+            <li><b>A log for each person</b> you look after, and widgets.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>A log, and not medical care</h2>
+        <p>Pemberton keeps the readings your blood pressure monitor takes; it does not measure blood pressure, and your iPhone cannot. A reading’s place in a guideline’s table is for reference and is not a diagnosis: your doctor decides what your numbers mean for you. Pemberton is not a medical device and does not diagnose, treat or advise. Never change or stop a medicine without your doctor.</p>
+      </div>
+      <div>
+        <h2>Yours alone</h2>
+        <p>No account and no server of ours: your book is on your iPhone, in Apple Health if you connect it, and nowhere else unless you choose. <a href="/privacy/">The privacy policy</a> says what is kept and where.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:spyridwn.pd@gmail.com">spyridwn.pd@gmail.com</a></nav>
+    <p>Pemberton is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits. Pemberton's pictures were made with AI image generation.</p>
+    <p>Apple, iPhone, Apple Health and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>
